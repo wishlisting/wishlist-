@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вишлист: дарите подарки близким</title>
+<meta name="claude:search" content="Сайт-вишлист на русском языке. Лендинг с призывом дарить подарки близким и встроенный конструктор списка желаний: можно загружать фото, указывать цену и ссылку, а друзья бронируют подарок. Похож на сервисы вишлистов для дня рождения и Нового года.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{--bg:#F6F1F7;--card:#FFFFFF;--ink:#24182E;--mute:#74677F;--line:#E3D9E8;--acc:#C2255C;--acc-ink:#FFFFFF;--soft:#F9DCE8;--ok:#D3EFE0;--ok-ink:#17513A;--band:#24182E;--band-ink:#F6F1F7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1424;--card:#261C31;--ink:#F3ECF6;--mute:#A99BB5;--line:#3A2D47;--acc:#FF6B9A;--acc-ink:#2A0F1B;--soft:#4A2438;--ok:#1F3B30;--ok-ink:#A8E6C7;--band:#2F2040;--band-ink:#F3ECF6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1424;--card:#261C31;--ink:#F3ECF6;--mute:#A99BB5;--line:#3A2D47;--acc:#FF6B9A;--acc-ink:#2A0F1B;--soft:#4A2438;--ok:#1F3B30;--ok-ink:#A8E6C7;--band:#2F2040;--band-ink:#F3ECF6;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Onest,system-ui,sans-serif}
+a{color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{font:700 18px Unbounded,system-ui,sans-serif;text-decoration:none}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 22px;font:600 16px Onest,sans-serif;cursor:pointer;text-decoration:none;background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding:36px 0 56px}
+h1{font:700 clamp(32px,6.4vw,56px)/1.06 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 18px}
+.lead{font-size:18px;color:var(--mute);max-width:480px;margin:0 0 26px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.stack{position:relative;height:340px}
+.mini{position:absolute;width:76%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(36,24,46,.12)}
+.mini .em{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;font-size:32px;background:var(--soft)}
+.mini b{display:block;font-weight:600}.mini span{color:var(--mute);font-size:14px}
+.m1{top:0;left:0;transform:rotate(-4deg)}.m2{top:110px;right:0;transform:rotate(3deg)}.m3{top:220px;left:6%;transform:rotate(-2deg)}
+.mini i{position:absolute;right:12px;top:-10px;background:var(--ok);color:var(--ok-ink);font:600 12px Onest,sans-serif;padding:3px 10px;border-radius:999px}
+h2{font:700 clamp(24px,4.5vw,34px)/1.15 Unbounded,sans-serif;letter-spacing:-.01em;margin:0 0 10px}
+section{padding:40px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;counter-reset:s;list-style:none;padding:0}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:700 15px Unbounded,sans-serif;margin-bottom:12px}
+.steps b{display:block;margin-bottom:4px;font-size:17px}.steps span{color:var(--mute)}
+.app{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.titlein{font:700 24px Unbounded,sans-serif;background:none;border:0;border-bottom:2px dashed var(--line);color:var(--ink);width:100%;padding:4px 0;margin-bottom:4px}
+.sub{color:var(--mute);margin:0 0 16px}
+.tabs{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);font:500 15px Onest,sans-serif;padding:10px 8px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--acc);color:var(--acc-ink)}
+form{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;margin-bottom:18px}
+form h3{font:500 16px Unbounded,sans-serif;margin:0}
+.fr{display:grid;grid-template-columns:96px 1fr;gap:12px}
+.drop{position:relative;display:grid;place-items:center;text-align:center;width:96px;height:96px;border:2px dashed var(--line);border-radius:16px;cursor:pointer;color:var(--mute);font-size:13px;overflow:hidden;background:var(--card);padding:4px}
+.drop img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.col{display:grid;gap:10px;min-width:0}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+input[type=text],input[type=url],input[type=number]{font:400 16px Onest,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;min-width:0}
+.msg{font-size:13px;color:var(--acc);min-height:1em}
+.tot{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:10px}
+ul.l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.l li{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center}
+ul.l li.done{background:var(--ok);border-color:transparent}
+.ph{width:72px;height:72px;border-radius:14px;overflow:hidden;display:grid;place-items:center;font-size:34px;background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.t{font-weight:600;overflow-wrap:anywhere}.p{color:var(--mute);font-size:14px}.p a{color:var(--acc)}
+.act{border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Onest,sans-serif;border-radius:10px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+.act.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.badge{font-size:13px;font-weight:600;color:var(--ok-ink);margin-bottom:6px}
+.empty{text-align:center;color:var(--mute);padding:26px;border:2px dashed var(--line);border-radius:16px}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+.band{background:var(--band);color:var(--band-ink);border-radius:28px;padding:44px 24px;text-align:center;margin:20px 0 40px}
+.band p{max-width:460px;margin:0 auto 22px;opacity:.85}
+footer{color:var(--mute);font-size:14px;padding:0 0 36px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.stack{height:320px}.steps{grid-template-columns:1fr}}
+@media (max-width:440px){.fr{grid-template-columns:1fr}.drop{width:100%;height:88px}ul.l li{grid-template-columns:60px 1fr}.ph{width:60px;height:60px}.act,.gw{grid-column:1/-1}}
+@media (prefers-reduced-motion:no-preference){ul.l li{transition:background .2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="#top">Вишлист</a><a class="btn sm" href="#app">Создать список</a></nav>
+
+<header class="hero" id="top">
+<div>
+<h1>Дарите подарки близким. Радуйте друг друга.</h1>
+<p class="lead">Создайте список желаний с фото, отправьте ссылку друзьям, и каждый выберет подарок, который вам действительно нужен. Без дублей и угадайки.</p>
+<div class="ctas"><a class="btn" href="#app">Создать вишлист</a><a class="btn ghost" href="#how">Как это работает</a></div>
+</div>
+<div class="stack" aria-hidden="true">
+<div class="mini m1"><div class="em">🎧</div><div><b>Наушники</b><span>8 900 ₽</span></div></div>
+<div class="mini m2"><i>Забронировано</i><div class="em">📚</div><div><b>Книги Ремарка</b><span>3 200 ₽</span></div></div>
+<div class="mini m3"><div class="em">👜</div><div><b>Сумка на плечо</b><span>6 400 ₽</span></div></div>
+</div>
+</header>
+
+<section id="how">
+<h2>Три шага до идеального подарка</h2>
+<ol class="steps">
+<li><b>Добавьте желания</b><span>Загрузите фото, укажите цену и ссылку на товар.</span></li>
+<li><b>Поделитесь ссылкой</b><span>Отправьте её друзьям и близким в любой мессенджер.</span></li>
+<li><b>Получайте то, что хотели</b><span>Друзья бронируют подарок, и дубликатов не будет.</span></li>
+</ol>
+</section>
+
+<section id="app">
+<h2>Попробуйте прямо сейчас</h2>
+<p class="sub" style="margin-bottom:18px">Соберите свой первый список. Всё сохраняется в этом браузере.</p>
+<div class="app">
+<input class="titlein" id="title" type="text" maxlength="40" aria-label="Название списка">
+<p class="sub">Назовите список как хотите, например «День рождения».</p>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-own" aria-selected="true">Мой список</button>
+<button role="tab" id="t-gift" aria-selected="false">Глазами дарящего</button>
+</div>
+<form id="f">
+<h3>Добавить желание</h3>
+<div class="fr">
+<div class="drop" id="drop"><span id="dropt">Нет фото</span></div>
+<div class="col">
+<label class="f">Название<input id="ti" type="text" required maxlength="80" placeholder="Например, наушники"></label>
+<div class="r2">
+<label class="f">Цена, ₽<input id="pr" type="number" min="0" inputmode="numeric" placeholder="5000"></label>
+<label class="f">Ссылка<input id="li" type="url" placeholder="https://..."></label>
+</div>
+</div>
+</div>
+<label class="f">Фото из галереи<input id="photo" type="file" accept="image/*"></label>
+<div class="msg" id="msg" role="status"></div>
+<button class="btn" type="submit">Добавить в список</button>
+</form>
+<div class="tot" id="tot"></div>
+<ul class="l" id="list"></ul>
+<p class="note" id="note"></p>
+</div>
+</section>
+
+<div class="band">
+<h2>Пусть подарки радуют</h2>
+<p>Создайте вишлист за пару минут и отправьте ссылку тем, кто хочет вас порадовать.</p>
+<a class="btn" href="#app">Создать вишлист</a>
+</div>
+<footer>Вишлист. Прототип сайта.</footer>
+</div>
+
+<script>
+(function(){
+var KEY='wishsite-v1',TK='wishsite-title',mode='own',items=[],photo='';
+var seed=[{id:1,em:'🎧',title:'Беспроводные наушники',price:8900,link:'',img:'',res:false},{id:2,em:'📚',title:'Набор книг Ремарка',price:3200,link:'',img:'',res:true}];
+try{var s=localStorage.getItem(KEY);items=s?JSON.parse(s):seed}catch(e){items=seed}
+if(!Array.isArray(items))items=seed;
+var title=document.getElementById('title');
+try{title.value=localStorage.getItem(TK)||'День рождения'}catch(e){title.value='День рождения'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items));return true}catch(e){return false}}
+title.oninput=function(){try{localStorage.setItem(TK,title.value)}catch(e){}};
+function fmt(n){return n?Number(n).toLocaleString('ru-RU')+' ₽':'Цена не указана'}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function thumb(i){var d=el('div','ph');if(i.img){var im=el('img');im.src=i.img;im.alt=i.title;d.append(im)}else d.textContent='🎁';return d}
+function render(){
+var ul=document.getElementById('list'),own=mode==='own';ul.innerHTML='';
+document.getElementById('f').hidden=!own;
+document.getElementById('t-own').setAttribute('aria-selected',own);
+document.getElementById('t-gift').setAttribute('aria-selected',!own);
+var sum=items.reduce(function(a,i){return a+(Number(i.price)||0)},0),tot=document.getElementById('tot');
+tot.innerHTML='';tot.append(el('span',null,'Желаний: '+items.length),el('span',null,'На сумму '+fmt(sum)));
+document.getElementById('note').textContent=own?'Вы не видите, кто забронировал подарок, чтобы сюрприз остался сюрпризом.':'Так список видят друзья по вашей ссылке. Нажмите «Забронировать», чтобы никто не подарил то же самое.';
+if(!items.length){ul.append(el('li','empty','Список пуст. Добавьте первое желание выше.'));ul.firstChild.style.display='block';return}
+items.forEach(function(i){
+var li=el('li',(!own&&i.res)?'done':'');li.append(thumb(i));
+var box=el('div');box.append(el('div','t',i.title));
+var p=el('div','p',fmt(i.price));
+if(i.link&&/^https?:\/\//i.test(i.link)){p.append(' · ');var a=el('a',null,'товар');a.href=i.link;a.target='_blank';a.rel='noopener noreferrer';p.append(a)}
+box.append(p);li.append(box);
+if(own){var d=el('button','act','Удалить');d.onclick=function(){items=items.filter(function(x){return x.id!==i.id});save();render()};li.append(d)}
+else{var g=el('div','gw');
+if(i.res){g.append(el('div','badge','Забронировано'));var u=el('button','act','Снять бронь');u.onclick=function(){i.res=false;save();render()};g.append(u)}
+else{var r=el('button','act main','Забронировать');r.onclick=function(){i.res=true;save();render()};g.append(r)}
+li.append(g)}
+ul.append(li)});
+}
+function resize(file,cb){
+var rd=new FileReader();
+rd.onload=function(){var im=new Image();im.onload=function(){
+var m=480,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};
+im.onerror=function(){cb('')};im.src=rd.result};
+rd.onerror=function(){cb('')};rd.readAsDataURL(file)}
+function setDrop(src){var d=document.getElementById('drop'),t=document.getElementById('dropt');
+var old=d.querySelector('img');if(old)old.remove();
+if(src){var im=el('img');im.src=src;im.alt='Фото подарка';d.append(im);t.style.display='none'}else t.style.display=''}
+document.getElementById('photo').onchange=function(e){
+var inp=e.target,f=inp.files&&inp.files[0],mg=document.getElementById('msg');if(!f)return;
+mg.textContent='Загружаем фото…';
+resize(f,function(d){photo=d;setDrop(d);mg.textContent=d?'Фото добавлено':'Не удалось обработать фото. Попробуйте другое.';try{inp.value=''}catch(x){}})};
+document.getElementById('t-own').onclick=function(){mode='own';render()};
+document.getElementById('t-gift').onclick=function(){mode='gift';render()};
+document.getElementById('f').onsubmit=function(e){
+e.preventDefault();var t=document.getElementById('ti').value.trim();if(!t)return;
+items.unshift({id:Date.now(),title:t,price:Number(document.getElementById('pr').value)||0,link:document.getElementById('li').value.trim(),img:photo,res:false});
+var ok=save();e.target.reset();photo='';setDrop('');
+document.getElementById('msg').textContent=ok?'':'Память браузера заполнена: фото могут не сохраниться после обновления страницы.';
+render()};
+render();
+})();
+</script>
+</body>
+</html>

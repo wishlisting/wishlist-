@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Копилка на цель</title>
+<meta name="claude:search" content="Копилка на цель на русском языке. Задаёшь цель и сумму, откладываешь деньги, а банка с водой наполняется по мере накоплений. Есть история пополнений и подсказка, сколько осталось. Голубо-белый дизайн, работает на телефоне.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{--bg:#F6FAFF;--card:#FFFFFF;--ink:#0E2742;--mute:#5F7A96;--line:#CFE2F7;--acc:#2D7FF9;--acc2:#5CC8FF;--acc-ink:#FFFFFF;--soft:#EEF6FF;--ok:#0E8F6A;--bad:#C0392B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1A2D;--card:#12283F;--ink:#EAF4FF;--mute:#8FB0D0;--line:#23405F;--acc:#4C9BFF;--acc-ink:#06213D;--soft:#183552;--ok:#4FD6A8;--bad:#FF8A7A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1A2D;--card:#12283F;--ink:#EAF4FF;--mute:#8FB0D0;--line:#23405F;--acc:#4C9BFF;--acc-ink:#06213D;--soft:#183552;--ok:#4FD6A8;--bad:#FF8A7A;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.5 Onest,system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:22px 18px 48px}
+button,input{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.goal{font:700 20px/1.2 Unbounded,system-ui,sans-serif;margin:0;overflow-wrap:anywhere}
+.link{background:none;border:0;color:var(--acc);font:500 15px Onest,sans-serif;cursor:pointer;padding:8px 0;white-space:nowrap}
+.jarwrap{display:grid;place-items:center;margin:22px 0 8px}
+.jar{position:relative;width:min(62vw,220px);aspect-ratio:3/4;border:4px solid var(--line);border-radius:26px 26px 48px 48px;background:var(--card);overflow:hidden}
+.water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,var(--acc2),var(--acc));transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+.water::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q20 0 40 7 T80 7 V14 H0Z' fill='%235CC8FF'/%3E%3C/svg%3E") repeat-x;background-size:80px 14px}
+.tick{position:absolute;left:0;width:14px;height:2px;background:var(--line)}
+.tick.r{left:auto;right:0}
+@media (prefers-reduced-motion:no-preference){.water::before{animation:wave 4s linear infinite}@keyframes wave{to{background-position-x:80px}}}
+.sum{text-align:center}
+.pct{font:700 44px/1 Unbounded,sans-serif;margin:10px 0 2px;letter-spacing:-.02em}
+.of{color:var(--mute);margin:0}
+.left{margin:6px 0 0;font-weight:600}
+.done{display:none;background:var(--ok);color:#fff;border-radius:16px;padding:12px 16px;text-align:center;font-weight:600;margin-top:16px}
+.done.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:20px}
+.card h2{font:500 15px Unbounded,sans-serif;margin:0 0 12px}
+.row{display:flex;gap:8px}
+input[type=text],input[type=number]{font:400 18px Onest,sans-serif;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;min-width:0}
+.btn{border:0;border-radius:14px;padding:12px 18px;font:600 16px Onest,sans-serif;cursor:pointer;background:var(--acc);color:var(--acc-ink);white-space:nowrap}
+.btn.alt{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+.btn.full{width:100%;margin-top:12px}
+.chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Onest,sans-serif;cursor:pointer}
+.msg{min-height:1.2em;color:var(--bad);font-size:14px;margin:8px 0 0}
+label.f{display:grid;gap:6px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.emo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.emo button{width:46px;height:46px;border-radius:14px;border:2px solid var(--line);background:var(--soft);font-size:24px;cursor:pointer}
+.emo button[aria-pressed="true"]{border-color:var(--acc);background:var(--card)}
+ul{list-style:none;margin:0;padding:0}
+li.h{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+li.h:first-child{border-top:0}
+li.h .d{flex:1;color:var(--mute);font-size:14px}
+li.h b{font-weight:600}
+li.h b.p{color:var(--ok)}li.h b.m{color:var(--bad)}
+li.h button{background:none;border:0;color:var(--mute);font-size:20px;line-height:1;cursor:pointer;padding:4px 8px}
+.empty{color:var(--mute);margin:0}
+.hidden{display:none}
+.card{box-shadow:0 8px 24px rgba(45,127,249,.08)}
+.btn,.chip{transition:transform .15s}.btn:active,.chip:active{transform:scale(.96)}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:16px 18px 26px;color:#fff;background:linear-gradient(160deg,#2D7FF9 0%,#4FB4FF 60%,#8ADAFF 100%);box-shadow:0 18px 40px rgba(45,127,249,.28)}
+.hero::before{content:"";position:absolute;right:-70px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero .goal,.hero .pct,.hero .left{color:#fff}.hero .of{color:rgba(255,255,255,.85)}
+.hero .link{color:#fff;background:rgba(255,255,255,.22);border-radius:999px;padding:8px 14px}
+.hero .jar{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.75);box-shadow:inset 0 0 24px rgba(255,255,255,.25)}
+.hero .water{background:linear-gradient(180deg,#FFFFFF,#CFEBFF)}
+.hero .water::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q20 0 40 7 T80 7 V14 H0Z' fill='%23FFFFFF'/%3E%3C/svg%3E")}
+.hero .tick{background:rgba(255,255,255,.6)}
+.jarwrap{position:relative}.jar{transition:transform .4s}.jar.pulse{transform:scale(1.04)}
+.bubs{position:absolute;inset:0;overflow:hidden}
+.bub{position:absolute;bottom:-14px;border-radius:50%;background:rgba(45,127,249,.3)}
+.coin{position:absolute;top:-8px;left:50%;font-size:32px;line-height:1;z-index:3;pointer-events:none}
+.cf{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;z-index:4;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+.bub{animation:rise 5s ease-in infinite}.bub:nth-child(1){left:18%;width:8px;height:8px}.bub:nth-child(2){left:46%;width:12px;height:12px;animation-delay:1.4s;animation-duration:6s}.bub:nth-child(3){left:70%;width:7px;height:7px;animation-delay:2.6s}.bub:nth-child(4){left:32%;width:10px;height:10px;animation-delay:3.4s;animation-duration:5.5s}
+@keyframes rise{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-230px);opacity:0}}
+.coin{animation:coin .6s cubic-bezier(.5,0,1,.7) forwards}
+@keyframes coin{0%{transform:translate(-50%,-10px) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate(-50%,150px) rotate(540deg);opacity:0}}
+.cf{animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),560px) rotate(540deg);opacity:0}}
+}
+</style>
+</head>
+<body>
+<main>
+
+<section id="setup" class="hidden">
+<div class="card" style="margin-top:8px">
+<h2 id="stitle">На что копим?</h2>
+<label class="f">Название цели<input id="gn" type="text" maxlength="40" placeholder="Например, новый телефон"></label>
+<label class="f">Сколько нужно, ₽<input id="gt" type="number" min="1" inputmode="numeric" placeholder="40000"></label>
+<label class="f" id="gsw">Уже накоплено, ₽<input id="gs" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+<div class="emo" id="emo" role="group" aria-label="Значок цели"></div>
+<div class="msg" id="smsg" role="status"></div>
+<button class="btn full" id="sbtn" type="button">Начать копить</button>
+<button class="btn alt full hidden" id="cancel" type="button">Отмена</button>
+<button class="link hidden" id="reset" type="button" style="margin-top:8px">Начать с новой цели</button>
+</div>
+</section>
+
+<section id="view" class="hidden">
+<div class="hero" id="hero">
+<div class="top"><h1 class="goal" id="gtitle"></h1><button class="link" id="edit" type="button">Изменить</button></div>
+<div class="jarwrap"><div class="jar" id="jar" role="img" aria-label="Банка накоплений">
+<div class="tick" style="bottom:25%"></div><div class="tick r" style="bottom:50%"></div><div class="tick" style="bottom:75%"></div>
+<div class="water" id="water"><div class="bubs"><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i></div></div></div></div>
+<div class="sum"><p class="pct" id="pct">0%</p><p class="of" id="of"></p><p class="left" id="left"></p></div>
+</div>
+<div class="done" id="done">Цель достигнута, поздравляем!</div>
+
+<div class="card">
+<h2>Пополнить копилку</h2>
+<div class="row"><input id="amt" type="number" min="1" inputmode="numeric" placeholder="Сумма, ₽" aria-label="Сумма"><button class="btn" id="put" type="button">Положить</button></div>
+<div class="chips"><button class="chip" data-q="500">+500</button><button class="chip" data-q="1000">+1 000</button><button class="chip" data-q="5000">+5 000</button><button class="chip" id="take" type="button">Снять сумму</button></div>
+<div class="msg" id="amsg" role="status"></div>
+</div>
+
+<div class="card"><h2>История</h2><ul id="hist"></ul></div>
+</section>
+
+</main>
+<script>
+(function(){
+var KEY='kopilka-v1',reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,wasDone=null,shown={p:0,s:0},EM=['🎯','📱','✈️','🚗','🏠','💻','🎁','👟'],st=null,emo='🎯',editing=false;
+try{var r=localStorage.getItem(KEY);st=r?JSON.parse(r):null}catch(e){st=null}
+if(st&&(!st.hist||!st.target))st=null;
+function $(i){return document.getElementById(i)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function fmt(n){return Number(n).toLocaleString('ru-RU')+' ₽'}
+function saved(){return st.hist.reduce(function(a,h){return a+h.amt},0)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function show(setup){$('setup').classList.toggle('hidden',!setup);$('view').classList.toggle('hidden',setup)}
+function buildEmo(){var b=$('emo');b.innerHTML='';EM.forEach(function(e){var x=el('button',null,e);x.type='button';x.setAttribute('aria-pressed',e===emo);x.onclick=function(){emo=e;buildEmo()};b.append(x)})}
+function openSetup(edit){
+editing=edit;buildEmo();show(true);$('smsg').textContent='';
+$('stitle').textContent=edit?'Изменить цель':'На что копим?';
+$('sbtn').textContent=edit?'Сохранить':'Начать копить';
+$('gsw').classList.toggle('hidden',edit);$('cancel').classList.toggle('hidden',!edit);$('reset').classList.toggle('hidden',!edit);
+$('reset').textContent='Начать с новой цели';$('reset').dataset.s='';
+$('gn').value=edit?st.name:'';$('gt').value=edit?st.target:'';$('gs').value=''}
+$('sbtn').onclick=function(){
+var n=$('gn').value.trim(),t=Math.round(Number($('gt').value)),s=Math.round(Number($('gs').value))||0;
+if(!n){$('smsg').textContent='Напиши, на что копишь.';return}
+if(!(t>0)){$('smsg').textContent='Укажи сумму цели больше нуля.';return}
+if(editing){st.name=n;st.target=t;st.emo=emo}
+else{st={name:n,target:t,emo:emo,hist:s>0?[{id:Date.now(),amt:s,ts:Date.now()}]:[]}}
+save();render()};
+$('cancel').onclick=function(){render()};
+$('reset').onclick=function(){var b=$('reset');
+if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='Точно? Вся история удалится. Нажми ещё раз';return}
+st=null;try{localStorage.removeItem(KEY)}catch(e){}emo='🎯';openSetup(false)};
+$('edit').onclick=function(){emo=st.emo||'🎯';openSetup(true)};
+function change(sign,v){
+var m=$('amsg');v=Math.round(Number(v));
+if(!(v>0)){m.textContent='Введи сумму больше нуля.';return}
+if(sign<0&&v>saved()){m.textContent='В копилке только '+fmt(saved())+'.';return}
+m.textContent='';st.hist.unshift({id:Date.now(),amt:sign*v,ts:Date.now()});save();$('amt').value='';if(sign>0&&!reduce){coin();setTimeout(function(){render();pulse()},600)}else render()}
+$('put').onclick=function(){change(1,$('amt').value)};
+$('take').onclick=function(){change(-1,$('amt').value)};
+document.querySelectorAll('.chip[data-q]').forEach(function(c){c.onclick=function(){change(1,c.dataset.q)}});
+$('amt').onkeydown=function(e){if(e.key==='Enter')change(1,$('amt').value)};
+function tween(k,to,apply){var from=shown[k],t0=performance.now();
+if(reduce||from===to){shown[k]=to;apply(to);return}
+function f(t){var x=Math.min(1,(t-t0)/900),e=1-Math.pow(1-x,3);apply(Math.round(from+(to-from)*e));if(x<1)requestAnimationFrame(f);else shown[k]=to}
+requestAnimationFrame(f)}
+function coin(){var w=document.querySelector('.jarwrap'),c=el('i','coin','🪙');w.append(c);setTimeout(function(){c.remove()},900)}
+function pulse(){var j=$('jar');j.classList.add('pulse');setTimeout(function(){j.classList.remove('pulse')},450)}
+function confetti(){if(reduce)return;var h=$('hero'),cols=['#FFFFFF','#FFD86B','#7FE0FF','#FF9ECD'];
+for(var n=0;n<32;n++){var c=el('i','cf');c.style.left=Math.random()*100+'%';c.style.background=cols[n%4];c.style.animationDelay=(Math.random()*.5)+'s';c.style.setProperty('--x',(Math.random()*140-70)+'px');h.append(c);(function(z){setTimeout(function(){z.remove()},3000)})(c)}}
+function render(){
+if(!st){openSetup(false);return}
+show(false);editing=false;
+var s=saved(),p=Math.max(0,Math.min(100,Math.round(s/st.target*100)));
+$('gtitle').textContent=(st.emo||'🎯')+' '+st.name;
+$('water').style.height=p+'%';
+$('jar').setAttribute('aria-label','Банка накоплений, заполнена на '+p+' процентов');
+tween('p',p,function(v){$('pct').textContent=v+'%'});
+tween('s',s,function(v){$('of').textContent=fmt(v)+' из '+fmt(st.target)});
+var rest=st.target-s;
+$('left').textContent=rest>0?'Осталось '+fmt(rest):'Накоплено с запасом '+fmt(-rest);
+$('done').classList.toggle('on',s>=st.target);
+if(wasDone===false&&s>=st.target)confetti();wasDone=s>=st.target;
+var u=$('hist');u.innerHTML='';
+if(!st.hist.length){u.append(el('li','empty','Пока пусто. Положи первую сумму, и банка начнёт наполняться.'));u.firstChild.className='empty'}
+st.hist.slice(0,30).forEach(function(h){
+var li=el('li','h'),d=el('span','d',new Date(h.ts).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})),b=el('b',h.amt>0?'p':'m',(h.amt>0?'+':'−')+fmt(Math.abs(h.amt)).replace(/^-/,''));
+var x=el('button',null,'×');x.type='button';x.setAttribute('aria-label','Удалить запись');
+x.onclick=function(){var left=saved()-h.amt;if(left<0){$('amsg').textContent='Эту запись нельзя удалить: накопления уйдут ниже нуля.';return}
+st.hist=st.hist.filter(function(z){return z.id!==h.id});save();render()};
+li.append(d,b,x);u.append(li)})}
+render();
+})();
+</script>
+</body>
+</html>
